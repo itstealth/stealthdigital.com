@@ -124,14 +124,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5NW7F5FL');`}
         </Script>
 
-        {/* Apply the saved/system theme before first paint so there's no
-            white/black flash. Kept in sync with ThemeToggle (localStorage key
-            "theme": "light" | "dark"; absent = follow the OS). */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`,
-          }}
-        />
+        {/* No theme boot script. This site is dark-only as of 2026-10-05: the
+            palette lives in :root in globals.css, so there is nothing to
+            resolve before first paint and therefore no flash to guard
+            against. The localStorage "theme" key is no longer read anywhere. */}
       </head>
       <body className="grain-overlay min-h-screen overflow-x-hidden bg-ink-950">
         {/* Google Tag Manager (noscript) — immediately after the opening
