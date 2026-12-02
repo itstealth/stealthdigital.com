@@ -89,15 +89,6 @@
     background: transparent;
   }
 
-  /* Hide native cursor globally — replaced by custom cursor */
-  @media (pointer: fine) {
-    a,
-    button,
-    [role="button"],
-    [data-cursor="hover"] {
-      cursor: none;
-    }
-  }
   .theme {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
@@ -212,13 +203,6 @@
   .link-underline:hover::after {
     transform-origin: left center;
     transform: scaleX(1);
-  }
-
-  /* Disable cursor on touch devices entirely */
-  @media (pointer: coarse) {
-    .custom-cursor {
-      display: none !important;
-    }
   }
 }
 

@@ -58,17 +58,42 @@ export function Hero() {
         <div className="mx-auto w-full max-w-[1500px] px-4 md:px-8">
           <div className="flex items-center gap-3 md:gap-4">
             <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent md:w-8" />
-            <h2 className="font-display section-label-size font-semibold uppercase tracking-[0.16em] text-cream/85">
-              Trusted by ambitious brands
+            <h2 className="font-display section-label-size font-semibold tracking-wide text-cream/85">
+              Transforming 100+ Brands to Dominate the Next-Gen Era
             </h2>
             <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
           </div>
 
+          {/* Render the original logo images as light marks with transparent backgrounds. */}
+          <svg aria-hidden="true" width="0" height="0" className="absolute">
+            <defs>
+              <filter id="hero-logo-light-paper" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1"
+                />
+                <feComposite in2="SourceGraphic" operator="in" />
+              </filter>
+              <filter id="hero-logo-dark-paper" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.2126 0.7152 0.0722 0 0"
+                />
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope="1.35" intercept="-0.28" />
+                </feComponentTransfer>
+              </filter>
+            </defs>
+          </svg>
           <Marquee speed={34} className="mt-5 md:mt-7">
             {CLIENT_LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className="flex h-16 shrink-0 items-center justify-center rounded-lg bg-white px-4 [&_img]:grayscale md:h-[72px] md:px-5"
+                className={`flex h-16 shrink-0 items-center justify-center px-4 md:h-[72px] md:px-5 ${
+                  logo.src === "/images/IG.jpg"
+                    ? "[&_img]:[filter:url(#hero-logo-dark-paper)]"
+                    : "[&_img]:[filter:url(#hero-logo-light-paper)]"
+                }`}
               >
                 <BrandLogo logo={logo} size={46} />
               </div>
