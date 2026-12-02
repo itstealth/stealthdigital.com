@@ -7,35 +7,39 @@ import HowItWorks, { type Step } from "@/components/ui/how-it-works";
 /**
  * The four phases of the Stealth Process. Mapped to HowItWorks' Step shape:
  *   title       → phase name (h3 on the card)
- *   description → short body copy that fits the pin card
+ *   description → short body copy that fits the card
  *   colorTheme  → rotates orange/blue/purple to match the
  *                 component's 3-color palette (orange is reused for the
  *                 fourth phase)
  *
  * Source: condensed from the previous sticky-stacked phase cards into a
- * single description per phase to fit the pin-card layout.
+ * single description per phase to fit the staggered card layout.
  */
 const STEALTH_PROCESS: Step[] = [
   {
     title: "Discover",
+    icon: "/images/process/discover.png",
     description:
       "We dig into your business, audience, competitors, and numbers. The audit reveals opportunities and gaps most teams never see.",
     colorTheme: "orange",
   },
   {
     title: "Strategise",
+    icon: "/images/process/strategise.png",
     description:
       "Channel mix, budget allocation, KPIs, and a 90-day roadmap — every recommendation tied to revenue, not vanity metrics.",
     colorTheme: "blue",
   },
   {
     title: "Execute",
+    icon: "/images/process/execute.png",
     description:
       "Creative, landing pages, campaigns, and code. In-house. On brand. Fast turnaround. Transparent reporting.",
     colorTheme: "purple",
   },
   {
     title: "Optimise",
+    icon: "/images/process/optimise.png",
     description:
       "Weekly experiments. Quarterly reviews. Double down on what works, cut what doesn't, compound growth month over month.",
     colorTheme: "orange",
@@ -46,7 +50,7 @@ const STEALTH_PROCESS: Step[] = [
  * Process — "The Process." section.
  *
  * Renders the section header (TextBlockAnimation "The Process." + subtitle)
- * followed by the HowItWorks pin-card layout with Stealth's four phases.
+ * followed by the HowItWorks staggered card layout with Stealth's four phases.
  *
  * The wrapper keeps `bg-black` so the section sits on a pure-black canvas
  * regardless of theme. HowItWorks receives `background="black"` so its

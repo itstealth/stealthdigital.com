@@ -1,0 +1,44 @@
+.stack {
+  position: relative;
+}
+
+.heading {
+  padding-block: 0.75rem 0;
+}
+
+.stack .item {
+  position: relative;
+  height: auto;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 899px), (max-height: 759px), (prefers-reduced-motion: reduce) {
+  .stack .item > div {
+    transform: none !important;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    --work-card-offset: calc(var(--work-heading-height, 150px) + 2rem);
+    padding-bottom: calc(100dvh - var(--work-card-offset));
+  }
+
+  .heading {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .stack .item {
+    position: sticky;
+    top: 0;
+    height: var(--work-heading-height, 150px);
+    margin-top: 0;
+  }
+
+  .spacer {
+    height: calc(78vh - var(--work-heading-height, 150px));
+    pointer-events: none;
+  }
+}

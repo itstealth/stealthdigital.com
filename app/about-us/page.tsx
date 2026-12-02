@@ -170,7 +170,7 @@ export default function AboutPage() {
           eyebrow={
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-10 bg-accent" />
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+              <span className="font-mono section-label-size uppercase tracking-[0.25em] text-accent">
                 [About / 01]
               </span>
             </div>
@@ -229,7 +229,7 @@ export default function AboutPage() {
         <div className="container-x grid gap-16 md:gap-20 lg:grid-cols-12 lg:gap-24">
           <Reveal variant="up" delay={0} className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                 [02 / Our Story]
               </div>
               <TextReveal
@@ -286,7 +286,7 @@ export default function AboutPage() {
           <Reveal variant="up" delay={0}>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [03 / The Arc]
                 </div>
                 <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight tracking-tight text-cream">
@@ -333,7 +333,7 @@ export default function AboutPage() {
       <section className="py-16 md:py-32">
         <div className="container-x">
           <Reveal variant="up" delay={0}>
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-6">
+            <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-6">
               [04 / Inside the studio]
             </div>
           </Reveal>
@@ -361,7 +361,7 @@ export default function AboutPage() {
           <Reveal variant="up" delay={0}>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24 max-w-5xl">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [05 / Values]
                 </div>
                 <h2 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.0] tracking-tight text-cream">

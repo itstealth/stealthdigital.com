@@ -158,7 +158,7 @@ export default async function BlogPage() {
       <section className="py-20 md:py-32 border-t border-cream/10 bg-ink-900">
         <div className="container-x text-center max-w-2xl">
           <Reveal variant="up">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+            <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
               [Newsletter]
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream mb-4 leading-tight">

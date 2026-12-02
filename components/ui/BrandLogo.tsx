@@ -19,7 +19,7 @@ interface BrandLogoProps {
 export function BrandLogo({ logo, size = 28, textColor }: BrandLogoProps) {
   const wordmarkClass =
     logo.wordmarkStyle === "serif"
-      ? "font-serif"
+      ? "font-sans"
       : logo.wordmarkStyle === "display"
       ? "font-display"
       : "font-sans";

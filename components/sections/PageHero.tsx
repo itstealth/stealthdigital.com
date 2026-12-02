@@ -57,7 +57,7 @@ export function PageHero({ eyebrow, title, description, aside, compact = false }
           className="flex items-center gap-3 mb-8"
         >
           <span className="h-px w-10 bg-accent" />
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+          <span className="font-mono section-label-size uppercase tracking-[0.25em] text-accent">
             [{eyebrow}]
           </span>
         </motion.div>

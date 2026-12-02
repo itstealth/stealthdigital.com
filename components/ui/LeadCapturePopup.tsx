@@ -1,39 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Loader2,
   MessageSquareText,
   X,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { SITE } from "@/data/site";
-
-/**
- * LeadCapturePopup — homepage-only lead-capture modal with a floating
- * edge button so visitors can open it on demand.
- *
- * Behaviour:
- *   - Auto-opens 3.5s after homepage mount (client-only).
- *   - Floating pill button on the right edge opens the form manually.
- *   - Form fields use the shadcn Input/Textarea/Checkbox primitives, with
- *     the "I'm looking for..." project-type multi-select from the contact
- *     section template.
- *   - Sends a FormSubmit.co POST (form-encoded, not JSON — the service
- *     requires urlencoded/form-data for _subject / _honey to work).
- *   - Once submitted, hides forever (localStorage flag) and won't reopen
- *     on subsequent visits. Without submit, dismiss closes for this
- *     visit only and reappears next visit.
- */
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -55,12 +48,11 @@ const PROJECT_TYPES = [
 ];
 
 const SUBMITTED_KEY = "stealth:leadPopupSubmitted";
+const FORM_ID = "stealth-lead-capture-form";
 
 export function LeadCapturePopup() {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [projectTypes, setProjectTypes] = useState<string[]>([]);
   const {
     register,
@@ -69,71 +61,44 @@ export function LeadCapturePopup() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  // Schedule the auto-open once on mount, after the page has settled.
   useEffect(() => {
-    if (typeof window === "undefined") return;
     if (window.localStorage.getItem(SUBMITTED_KEY) === "true") return;
-
-    const t = setTimeout(() => setOpen(true), 3500);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => setOpen(true), 3500);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  // Manual open via floating button — always allowed. The submitted flag
-  // only suppresses the auto-open popup; an explicit click must always work.
-  const manualOpen = () => {
-    setOpen(true);
-  };
-
-  // Open on demand from elsewhere on the page (e.g. the hero "Get Started"
-  // button) via a window custom event — same always-open behaviour.
   useEffect(() => {
     const onOpen = () => setOpen(true);
     window.addEventListener("stealth:open-lead-form", onOpen);
     return () => window.removeEventListener("stealth:open-lead-form", onOpen);
   }, []);
 
-  // Lock body scroll while the modal is open so the page behind
-  // doesn't shift when the scrollbar disappears.
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) setStatus("idle");
+  };
 
-  // Close on Escape.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const toggleProjectType = (type: string, checked: boolean) => {
-    setProjectTypes((prev) =>
-      checked ? [...prev, type] : prev.filter((t) => t !== type),
+  const toggleProjectType = (type: string) => {
+    setProjectTypes((selected) =>
+      selected.includes(type)
+        ? selected.filter((item) => item !== type)
+        : [...selected, type],
     );
   };
 
   const onSubmit = async (data: FormData) => {
     setStatus("sending");
     try {
-      // FormSubmit.co requires form-encoded data (not JSON) so that
-      // _subject, _honey, and other special fields are recognised.
       const body = new URLSearchParams({
         name: data.name,
         email: data.email,
         phone: data.phone,
         brief: data.brief,
         projectType: projectTypes.join(", "),
-        _subject: "New Lead — Homepage Popup",
+        _subject: "New Lead   Homepage Popup",
         source: "homepage-popup",
       });
-
-      const res = await fetch(SITE.formspreeEndpoint, {
+      const response = await fetch(SITE.formspreeEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -141,23 +106,22 @@ export function LeadCapturePopup() {
         },
         body: body.toString(),
       });
-      const json = await res.json().catch(() => null);
+      const json = await response.json().catch(() => null);
       const sent =
-        res.ok &&
+        response.ok &&
         json != null &&
         (json.success === "true" || json.success === true);
-      if (sent) {
-        setStatus("success");
-        reset();
-        setProjectTypes([]);
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem(SUBMITTED_KEY, "true");
-        }
-        // Auto-close after a short success pause.
-        setTimeout(() => setOpen(false), 1800);
-      } else {
+
+      if (!sent) {
         setStatus("error");
+        return;
       }
+
+      setStatus("success");
+      reset();
+      setProjectTypes([]);
+      window.localStorage.setItem(SUBMITTED_KEY, "true");
+      window.setTimeout(() => setOpen(false), 2200);
     } catch {
       setStatus("error");
     }
@@ -165,27 +129,16 @@ export function LeadCapturePopup() {
 
   return (
     <>
-      {/* ── Floating edge button ──────────────────────────────────── */}
       <AnimatePresence>
         {!open && (
           <motion.button
             type="button"
-            onClick={manualOpen}
+            onClick={() => handleOpenChange(true)}
             initial={{ opacity: 0, x: 20, y: "-50%" }}
             animate={{ opacity: 1, x: 0, y: "-50%" }}
             exit={{ opacity: 0, x: 20, y: "-50%" }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="
-							fixed right-0 top-1/2 z-[110]
-							flex items-center gap-2.5
-							pl-4 pr-5 py-3.5
-							bg-accent text-ink-950
-							rounded-l-full
-							shadow-lg shadow-accent/25
-							hover:pl-5 hover:pr-6 hover:shadow-accent/40
-							transition-all duration-300
-							group/corner
-						"
+            className="group/corner fixed right-0 top-1/2 z-[90] flex items-center gap-2.5 rounded-l-full bg-accent py-3.5 pl-4 pr-5 text-ink-950 shadow-lg shadow-accent/25 transition-all duration-300 hover:gap-3 hover:pl-5 hover:pr-6 hover:shadow-accent/40"
             aria-label="Open enquiry form"
           >
             <MessageSquareText
@@ -193,199 +146,195 @@ export function LeadCapturePopup() {
               strokeWidth={2}
               className="shrink-0 transition-transform group-hover/corner:scale-110"
             />
-            <span className="font-semibold text-sm whitespace-nowrap tracking-tight">
+            <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
               Quick Enquiry
             </span>
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* ── Modal ─────────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="lead-popup"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center px-4 py-6 sm:py-12"
-            aria-modal="true"
-            role="dialog"
-          >
-            {/* Backdrop */}
-            <motion.button
-              type="button"
-              aria-label="Close popup"
-              onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-ink-950/80 backdrop-blur-md"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            />
+      <a
+        href="https://wa.me/918700181135"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed bottom-5 right-5 z-[90] inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1ebe5d]"
+      >
+        <FaWhatsapp aria-hidden="true" className="size-7" />
+      </a>
 
-            {/* Modal */}
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-lg rounded-sm border border-cream/15 bg-ink-900 shadow-2xl"
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent className="flex h-[min(92dvh,760px)] max-h-[calc(100dvh-1.5rem)] max-w-[40rem] flex-col bg-[#101010] sm:rounded-[1.4rem]">
+          <header className="relative shrink-0 border-b border-white/[0.08] bg-[#101010] px-5 pb-5 pt-6 sm:px-8 sm:pb-6 sm:pt-7">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(255,212,0,0.8)]" />
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent/90">
+                Project enquiry
+              </span>
+            </div>
+            <DialogTitle className="pr-12 font-display text-xl font-bold leading-tight tracking-tight text-cream sm:text-2xl">
+              Let&apos;s scope your project.
+            </DialogTitle>
+            <DialogDescription className="mt-1.5 max-w-lg pr-8 text-sm leading-relaxed text-cream/55">
+              Share a few details and we&apos;ll send you a custom growth plan within 48 hours.
+            </DialogDescription>
+            <DialogClose
+              aria-label="Close enquiry form"
+              className="absolute right-5 top-5 inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-cream/55 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:right-7 sm:top-7"
             >
-              {/* Decorative top accent */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
+              <X className="size-4" />
+            </DialogClose>
+          </header>
 
-              <div className="relative max-h-[85vh] overflow-y-auto p-6 sm:p-8">
-                {/* Header */}
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  <div>
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream leading-[1.05] tracking-tight">
-                      Let&apos;s scope your project.
-                    </h2>
-                    <p className="mt-2 text-sm text-cream/60 leading-relaxed">
-                      Share a few details — we&apos;ll send back a custom growth
-                      plan within 48 hours.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Close"
-                    onClick={() => setOpen(false)}
-                    className="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/15 text-cream/60 hover:text-cream hover:border-cream/30 transition-colors"
-                  >
-                    <X size={16} />
-                  </button>
+          {status === "success" ? (
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:py-16">
+              <div className="mb-5 flex size-16 items-center justify-center rounded-2xl border border-accent/20 bg-accent/[0.08] text-accent shadow-[0_0_45px_rgba(255,212,0,0.08)]">
+                <CheckCircle2 className="size-8" />
+              </div>
+              <h3 className="font-display text-xl font-bold text-cream">Message received.</h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-cream/55">
+                Thanks for reaching out. We&apos;ll be in touch with you shortly.
+              </p>
+            </div>
+          ) : (
+            <ScrollArea className="min-h-0 w-full flex-1">
+              <form
+                id={FORM_ID}
+                onSubmit={handleSubmit(onSubmit)}
+                className="space-y-5 px-5 py-5 sm:space-y-6 sm:px-8 sm:py-6"
+              >
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                  <Field label="Name" error={errors.name?.message} htmlFor="name">
+                    <Input
+                      id="name"
+                      {...register("name")}
+                      placeholder="Your name"
+                      autoComplete="name"
+                      className="h-11 rounded-xl border-white/10 bg-white/[0.035] px-3.5 text-sm text-cream placeholder:text-cream/35 transition-colors focus-visible:border-accent/70 focus-visible:ring-accent/20"
+                    />
+                  </Field>
+                  <Field label="Email" error={errors.email?.message} htmlFor="email">
+                    <Input
+                      id="email"
+                      {...register("email")}
+                      type="email"
+                      placeholder="you@company.com"
+                      autoComplete="email"
+                      className="h-11 rounded-xl border-white/10 bg-white/[0.035] px-3.5 text-sm text-cream placeholder:text-cream/35 transition-colors focus-visible:border-accent/70 focus-visible:ring-accent/20"
+                    />
+                  </Field>
                 </div>
 
-                {status === "success" ? (
-                  <div className="rounded-sm border border-accent/30 bg-accent/5 p-6 text-center">
-                    <CheckCircle2 size={40} className="text-accent mx-auto mb-3" />
-                    <h3 className="font-display text-xl font-bold text-cream mb-2">
-                      Message received.
-                    </h3>
-                    <p className="text-sm text-cream/70">
-                      We&apos;ll get back to you within 24 hours.
-                    </p>
+                <Field label="Phone / WhatsApp" error={errors.phone?.message} htmlFor="phone">
+                  <Input
+                    id="phone"
+                    {...register("phone")}
+                    type="tel"
+                    placeholder="+91 8700181135"
+                    autoComplete="tel"
+                    className="h-11 rounded-xl border-white/10 bg-white/[0.035] px-3.5 text-sm text-cream placeholder:text-cream/35 transition-colors focus-visible:border-accent/70 focus-visible:ring-accent/20"
+                  />
+                </Field>
+
+                <Field label="Project brief" error={errors.brief?.message} htmlFor="brief">
+                  <Textarea
+                    id="brief"
+                    {...register("brief")}
+                    rows={3}
+                    placeholder="Tell us about your goals, timelines, and what you re trying to achieve..."
+                    className="min-h-24 resize-y rounded-xl border-white/10 bg-white/[0.035] px-3.5 py-3 text-sm leading-relaxed text-cream placeholder:text-cream/35 transition-colors focus-visible:border-accent/70 focus-visible:ring-accent/20"
+                  />
+                </Field>
+
+                <fieldset className="space-y-3">
+                  <legend className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/55">
+                    What are you looking for?
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_TYPES.map((option) => {
+                      const selected = projectTypes.includes(option);
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => toggleProjectType(option)}
+                          className={cn(
+                            "inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]",
+                            selected
+                              ? "border-accent/70 bg-accent text-ink-950 shadow-[0_4px_20px_rgba(255,212,0,0.16)]"
+                              : "border-white/10 bg-white/[0.025] text-cream/65 hover:border-white/25 hover:bg-white/[0.06] hover:text-cream",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "flex size-4 items-center justify-center rounded-full border",
+                              selected
+                                ? "border-ink-950/20 bg-ink-950/10"
+                                : "border-white/15 text-cream/50",
+                            )}
+                          >
+                            {selected ? (
+                              <Check className="size-2.5" strokeWidth={3} />
+                            ) : (
+                              <span className="text-[10px] leading-none">+</span>
+                            )}
+                          </span>
+                          {option}
+                        </button>
+                      );
+                    })}
                   </div>
-                ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                    {/* Honeypot — invisible to humans, ignored by
-                      legit autofill. Bots that fill it get caught
-                      by FormSubmit's spam filter. */}
-                    <input
-                      type="text"
-                      name="_honey"
-                      style={{ display: "none" }}
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label="Name" error={errors.name?.message} htmlFor="name">
-                        <Input
-                          id="name"
-                          {...register("name")}
-                          placeholder="Your name"
-                          autoComplete="name"
-                        />
-                      </Field>
-                      <Field label="Email" error={errors.email?.message} htmlFor="email">
-                        <Input
-                          id="email"
-                          {...register("email")}
-                          type="email"
-                          placeholder="Email"
-                          autoComplete="email"
-                        />
-                      </Field>
-                    </div>
-                    <Field label="Phone / WhatsApp" error={errors.phone?.message} htmlFor="phone">
-                      <Input
-                        id="phone"
-                        {...register("phone")}
-                        type="tel"
-                        placeholder="+91 8700781135"
-                        autoComplete="tel"
-                      />
-                    </Field>
-                    <Field label="Project Brief" error={errors.brief?.message} htmlFor="brief">
-                      <Textarea
-                        id="brief"
-                        {...register("brief")}
-                        rows={3}
-                        placeholder="Tell us about your goals, timelines, and what you're trying to achieve..."
-                      />
-                    </Field>
+                </fieldset>
 
-                    {/* I'm looking for... */}
-                    <div className="space-y-2">
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-cream/60">
-                        I&apos;m looking for...
-                      </span>
-                      <div className="grid grid-cols-2 gap-2">
-                        {PROJECT_TYPES.map((option) => (
-                          <div key={option} className="flex items-center space-x-2">
-                            <Checkbox
-                              id={`proj-${option.replace(/\s/g, "-").toLowerCase()}`}
-                              checked={projectTypes.includes(option)}
-                              onCheckedChange={(checked) =>
-                                toggleProjectType(option, checked as boolean)
-                              }
-                            />
-                            <Label
-                              htmlFor={`proj-${option.replace(/\s/g, "-").toLowerCase()}`}
-                              className="text-xs font-normal text-cream/70"
-                            >
-                              {option}
-                            </Label>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 pt-2">
-                      <p className="text-[10px] text-cream/40 max-w-[55%]">
-                        By submitting, you agree to our follow-up via email or
-                        call. No spam.
-                      </p>
-                      <button
-                        type="submit"
-                        disabled={status === "sending"}
-                        className="group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-ink-950 transition-all hover:bg-accent-400 disabled:opacity-60"
-                      >
-                        {status === "sending" ? (
-                          <>
-                            <Loader2 size={16} className="animate-spin" />
-                            Sending…
-                          </>
-                        ) : (
-                          <>
-                            Send Enquiry
-                            <ArrowUpRight
-                              size={16}
-                              strokeWidth={2.5}
-                              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            />
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                    {status === "error" && (
-                      <p className="text-xs text-red-400 pt-2">
-                        Something went wrong. Please email us at{" "}
-                        <a href={`mailto:${SITE.email}`} className="underline">
-                          {SITE.email}
-                        </a>
-                        .
-                      </p>
-                    )}
-                  </form>
+                {status === "error" && (
+                  <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-xs leading-relaxed text-red-300">
+                    Something went wrong. Please try again or email{" "}
+                    <a href={`mailto:${SITE.email}`} className="underline underline-offset-2">
+                      {SITE.email}
+                    </a>.
+                  </p>
                 )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </form>
+            </ScrollArea>
+          )}
+
+          {status !== "success" && (
+            <footer className="flex shrink-0 flex-col gap-4 border-t border-white/[0.08] bg-[#101010] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
+              <p className="max-w-xs text-[11px] leading-relaxed text-cream/40">
+                By sending this form, you agree to hear from our team. No spam, ever.
+              </p>
+              <button
+                type="submit"
+                form={FORM_ID}
+                disabled={status === "sending"}
+                className="group inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-ink-950 shadow-[0_5px_24px_rgba(255,212,0,0.16)] transition hover:-translate-y-0.5 hover:bg-accent-400 hover:shadow-[0_8px_32px_rgba(255,212,0,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010] disabled:cursor-wait disabled:opacity-65 sm:w-auto"
+              >
+                {status === "sending" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send enquiry
+                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </>
+                )}
+              </button>
+            </footer>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
@@ -402,15 +351,15 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className="min-w-0 space-y-2">
       <Label
         htmlFor={htmlFor}
-        className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream/60"
+        className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/55"
       >
         {label}
       </Label>
       {children}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs leading-snug text-red-400">{error}</p>}
     </div>
   );
 }

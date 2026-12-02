@@ -149,6 +149,8 @@ function DraggableMarquee({
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (singleWidth <= 0) return;
+    // Keep links and controls clickable; only the card surface starts a drag.
+    if ((e.target as HTMLElement).closest('a, button, input, textarea, select, [role="button"]')) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragRef.current = { startX: e.clientX, startOffset: offset };
     setIsDragging(true);

@@ -63,6 +63,7 @@ const config: Config = {
           600: "#D9A300",
           700: "#997700",
         },
+        paper: "#fefbf0",
         cream: {
           DEFAULT: "rgb(var(--cream) / <alpha-value>)",
           dim: "rgb(var(--cream-dim) / <alpha-value>)",
@@ -76,11 +77,9 @@ const config: Config = {
         xl: "calc(var(--radius) + 4px)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        baskerville: ["var(--font-baskerville)", "Georgia", "serif"],
       },
       fontSize: {
         "10xl": ["10rem", { lineHeight: "0.95", letterSpacing: "-0.04em" }],

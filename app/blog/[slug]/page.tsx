@@ -208,8 +208,8 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* Prose styles */}
       <style>{`
         .prose-stealth { color: rgba(245,241,234,0.8); font-size: 17px; line-height: 1.8; }
-        .prose-stealth h2 { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #F5F1EA; margin-top: 56px; margin-bottom: 20px; letter-spacing: -0.02em; line-height: 1.15; }
-        .prose-stealth h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #F5F1EA; margin-top: 40px; margin-bottom: 16px; letter-spacing: -0.01em; }
+        .prose-stealth h2 { font-family: var(--font-sans); font-size: 36px; font-weight: 700; color: #F5F1EA; margin-top: 56px; margin-bottom: 20px; letter-spacing: -0.02em; line-height: 1.15; }
+        .prose-stealth h3 { font-family: var(--font-sans); font-size: 24px; font-weight: 700; color: #F5F1EA; margin-top: 40px; margin-bottom: 16px; letter-spacing: -0.01em; }
         .prose-stealth p { margin-bottom: 24px; }
         .prose-stealth a { color: #EF4444; text-decoration: underline; text-underline-offset: 3px; }
         .prose-stealth a:hover { color: #F87171; }

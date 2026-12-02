@@ -60,7 +60,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
   return (
     <div
-      className={`group/card relative shrink-0 w-[300px] md:w-[340px] h-[560px] border border-cream/10 transition-colors duration-500 hover:border-cream/20 flex flex-col overflow-hidden ${
+      className={`group/card relative shrink-0 w-[300px] md:w-[340px] h-[560px] what-we-do-card transition-colors duration-500 flex flex-col overflow-hidden ${
         coverImage
           ? "bg-ink-950 hover:bg-ink-900"
           : "bg-ink-950 hover:bg-ink-900"
@@ -118,42 +118,40 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
               {service.description}
             </p>
 
-            <ul className="mt-4 space-y-1.5">
-              {service.features.slice(0, 4).map((f) => (
-                <li
-                  key={f}
-                  className="flex items-start gap-2 text-[11px] md:text-xs text-cream/55"
-                >
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 flex items-center justify-between">
-              <Link
-                href={`/services/${service.slug}`}
-                className="group/link inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cream/70 transition-colors hover:text-accent"
-              >
-                Explore Service
-                <ArrowUpRight className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-              </Link>
-              {/* Hover line — matches Process card style */}
-              <div className="h-px w-10 bg-cream/30 transition-all duration-700 group-hover/card:w-full group-hover/card:bg-accent" />
-            </div>
+            <div className="mt-5 h-px w-full bg-cream/20 transition-colors duration-500 group-hover/card:bg-accent/60" />
           </div>
         </div>
+      </div>
+
+      <div className="relative z-10 mt-auto flex gap-3 px-6 pb-6 md:px-8 md:pb-8">
+        <Link
+          href={`/services/${service.slug}`}
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 border border-cream/25 px-3 text-center text-xs font-semibold text-cream transition-colors hover:border-accent/70 hover:text-accent"
+        >
+          Read More
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+        <Link
+          href="/contact-us"
+          className="inline-flex min-h-11 flex-1 items-center justify-center border border-accent/35 bg-accent/5 px-3 text-center text-xs font-semibold text-cream transition-colors hover:border-accent/70 hover:bg-accent/10"
+        >
+          Enquire Now
+        </Link>
       </div>
     </div>
   );
 }
 
 export function WhatWeDo() {
+  // Top pad is a flat 60px instead of the old py-20/md:py-28 step. The
+  // ShowreelScroll above already ends 60px under its video, so this adds
+  // the breathing room between that video and the heading here. Bottom
+  // padding is unchanged.
   return (
-    <section className="relative py-20 md:py-28 bg-ink-950 overflow-hidden">
+    <section className="relative pt-[60px] pb-20 md:pb-28 bg-ink-950 overflow-hidden">
       <div className="container-fluid mb-16 md:mb-24 px-4 md:px-8">
         <div className="max-w-4xl">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-cream/50">
+          <span className="font-mono section-label-size uppercase tracking-[0.3em] text-cream/50">
             What we do
           </span>
           <TextBlockAnimation blockColor="#FFD60A">

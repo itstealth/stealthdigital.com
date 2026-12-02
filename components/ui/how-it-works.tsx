@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { LazyMotion, domAnimation, m, motion, useScroll, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -8,6 +9,7 @@ interface CardProps {
   number: string;
   title: string;
   description: string;
+  icon?: string;
   colorTheme?: "orange" | "blue" | "purple";
   className?: string;
   rotate?: string;
@@ -18,24 +20,11 @@ interface CardProps {
   };
 }
 
-const Pin = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-  >
-    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-    <path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z" />
-  </svg>
-);
-
 const Card = ({
   number,
   title,
   description,
+  icon,
   colorTheme = "blue",
   className,
   rotate,
@@ -70,15 +59,20 @@ const Card = ({
       className={`relative w-full md:w-[280px] transition-transform duration-300 hover:z-30 hover:scale-105 ${rotate} ${className}`}
     >
       <div className="bg-white p-2 rounded-[25px] shadow-[0px_10px_20px_0px_#D3D3D3] border border-neutral-100">
-        <Pin className={`w-8 h-8 ${textColor} z-20 mb-6 mx-auto`} />
+        {icon && (
+          <Image
+            src={icon}
+            alt=""
+            width={40}
+            height={40}
+            className="mx-auto mb-4 block size-10 object-contain"
+          />
+        )}
         <div
           className={`${bgColor} border ${borderColor} rounded-[15px] p-[15px] h-full flex flex-col relative overflow-hidden`}
         >
           <span
-            className={`${textColor} text-4xl font-handwriting mb-5`}
-            style={{
-              fontFamily: '"Comic Sans MS", "Chalkboard SE", sans-serif',
-            }}
+            className={`${textColor} text-4xl font-mono mb-5`}
           >
             {number}
           </span>
@@ -97,6 +91,7 @@ const Card = ({
 export interface Step {
   title: string;
   description: string;
+  icon?: string;
   colorTheme?: "orange" | "blue" | "purple";
   colors?: {
     bg: string;
@@ -351,6 +346,7 @@ export default function HowItWorks({
                   number={`0${index + 1}`}
                   title={step.title}
                   description={step.description}
+                  icon={step.icon}
                   colorTheme={step.colorTheme || "blue"}
                   colors={step.colors}
                   rotate={position.rotate}

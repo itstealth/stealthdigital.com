@@ -27,7 +27,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <Reveal variant="up">
               <div className="mb-8">
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [01 / Project Enquiry]
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-cream">
@@ -42,7 +42,7 @@ export default function ContactPage() {
           <aside className="lg:col-span-5 space-y-10">
             <Reveal variant="up" delay={0.15}>
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [02 / Direct Lines]
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-cream mb-8">
@@ -84,7 +84,7 @@ export default function ContactPage() {
 
             <Reveal variant="up" delay={0.45}>
               <div className="border-t border-cream/10 pt-8 mt-4">
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-cream/50 mb-4">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-cream/50 mb-4">
                   [Response Time]
                 </div>
                 <div className="font-display text-2xl font-bold text-accent">

@@ -66,7 +66,7 @@ export function Footer() {
 
         {/* Services */}
         <div className="md:col-span-3 md:col-start-6">
-          <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-6">Services</h4>
+          <h4 className="font-mono section-label-size uppercase tracking-[0.2em] text-cream/40 mb-6">Services</h4>
           <ul className="space-y-4">
             {SERVICES.map((s) => (
               <li key={s.slug}>
@@ -83,7 +83,7 @@ export function Footer() {
 
         {/* Company & Legal */}
         <div className="md:col-span-2">
-          <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-6">Company</h4>
+          <h4 className="font-mono section-label-size uppercase tracking-[0.2em] text-cream/40 mb-6">Company</h4>
           <ul className="space-y-4 text-cream/70 font-display text-xl">
             <li><Link href="/about-us" className="link-underline hover:text-cream">About</Link></li>
             <li><Link href="/blog" className="link-underline hover:text-cream">Journal</Link></li>
@@ -93,7 +93,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-6">Legal</h4>
+          <h4 className="font-mono section-label-size uppercase tracking-[0.2em] text-cream/40 mb-6">Legal</h4>
           <ul className="space-y-4 text-cream/70 font-display text-xl">
             <li><Link href="/privacy-policy" className="link-underline hover:text-cream">Privacy</Link></li>
             <li><Link href="/terms" className="link-underline hover:text-cream">Terms</Link></li>

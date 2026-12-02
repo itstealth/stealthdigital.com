@@ -45,7 +45,7 @@ export function MobileFooter() {
 
       {/* Services */}
       <div className="mt-10">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-3">
+        <h3 className="font-mono section-label-size uppercase tracking-[0.2em] text-white/40 mb-3">
           Services
         </h3>
         <ul className="space-y-2">
@@ -64,7 +64,7 @@ export function MobileFooter() {
 
       {/* Company */}
       <div className="mt-10">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-3">
+        <h3 className="font-mono section-label-size uppercase tracking-[0.2em] text-white/40 mb-3">
           Company
         </h3>
         <ul className="space-y-2">
@@ -83,7 +83,7 @@ export function MobileFooter() {
 
       {/* Legal */}
       <div className="mt-10">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-3">
+        <h3 className="font-mono section-label-size uppercase tracking-[0.2em] text-white/40 mb-3">
           Legal
         </h3>
         <ul className="space-y-2">
@@ -102,7 +102,7 @@ export function MobileFooter() {
 
       {/* Follow */}
       <div className="mt-10">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-3">
+        <h3 className="font-mono section-label-size uppercase tracking-[0.2em] text-white/40 mb-3">
           Follow
         </h3>
         <ul className="space-y-2">

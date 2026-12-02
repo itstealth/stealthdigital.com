@@ -30,6 +30,7 @@ interface StackingCardItemProps
   extends HTMLAttributes<HTMLDivElement>, PropsWithChildren {
   index: number;
   topPosition?: string;
+  contentHeight?: string;
 }
 
 export default function StackingCards({
@@ -61,6 +62,7 @@ export default function StackingCards({
 const StackingCardItem = ({
   index,
   topPosition,
+  contentHeight,
   className,
   children,
   ...props
@@ -79,7 +81,7 @@ const StackingCardItem = ({
     <div className={cn("h-full sticky top-0", className)} {...props}>
       <motion.div
         className={"origin-top relative h-full"}
-        style={{ top, scale }}
+        style={{ top, scale, ...(contentHeight ? { height: contentHeight } : {}) }}
       >
         {children}
       </motion.div>

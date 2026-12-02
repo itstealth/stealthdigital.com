@@ -24,6 +24,12 @@ interface ParallaxProps {
  * SSR-safety: gates the `useReducedMotion()` branch on a `mounted` flag
  * so server and first client render produce identical DOM (avoids the
  * `removeChild` hydration error caused by the null → true/false flip).
+ *
+ * Layout note: the inner `motion.div` is set to `position: absolute;
+ * inset: 0` so it fills the wrapper and provides a real containing
+ * block for any absolutely-positioned children (e.g. `<Image fill>`).
+ * Without this, `transform` on the motion.div creates a new containing
+ * block of zero size, collapsing absolute children to 0×0.
  */
 export function Parallax({
   children,
@@ -59,7 +65,11 @@ export function Parallax({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y }}>{children}</motion.div>
+      <motion.div
+        style={{ y, position: "absolute", inset: 0, willChange: "transform" }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

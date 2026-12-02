@@ -3,6 +3,7 @@ export interface Testimonial {
   name: string;
   role: string;
   company: string;
+  image: string;
 }
 
 export const TESTIMONIALS: Testimonial[] = [
@@ -12,6 +13,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Priya Sharma",
     role: "Marketing Director",
     company: "GL Bajaj Institute",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85",
   },
   {
     quote:
@@ -19,6 +21,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Rohan Mehta",
     role: "Founder",
     company: "Indo Global Group",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
   },
   {
     quote:
@@ -26,6 +29,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Anjali Verma",
     role: "CEO",
     company: "IMM Delhi",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
   },
   {
     quote:
@@ -33,6 +37,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Karan Kapoor",
     role: "Co-founder",
     company: "Bloom Beverages",
+    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85",
   },
   {
     quote:
@@ -40,5 +45,6 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Sneha Iyer",
     role: "Head of Growth",
     company: "Nua Wellness",
+    image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=85",
   },
 ];

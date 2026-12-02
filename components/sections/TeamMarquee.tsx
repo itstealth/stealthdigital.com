@@ -38,7 +38,7 @@ export function TeamMarquee({ team }: TeamMarqueeProps) {
                 {/* Left: heading + subtitle + CTA */}
                 <div className="lg:col-span-5 flex flex-col justify-center">
                     <Reveal variant="up" delay={0}>
-                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+                        <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                             [06 / Leadership]
                         </div>
                     </Reveal>

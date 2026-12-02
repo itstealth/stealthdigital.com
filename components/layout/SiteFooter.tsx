@@ -289,13 +289,21 @@ export function SiteFooter() {
           </Reveal>
 
           <Reveal variant="up" delay={100}>
-            <p className="text-sm text-cream/80 md:text-base">
-              © {new Date().getFullYear()}.{" "}
-              <UnderlineLink
-                link={{ label: "Stealth Digital.", href: "/" }}
-                className="text-cream"
-              />
-            </p>
+            <div className="text-center md:text-right">
+              <p className="text-sm text-cream/80 md:text-base">
+                © {new Date().getFullYear()}.{" "}
+                <UnderlineLink
+                  link={{ label: "Stealth Digital.", href: "/" }}
+                  className="text-cream"
+                />
+              </p>
+              <a
+                href="https://www.flaticon.com/authors/magnific"
+                className="mt-1 inline-block text-xs text-cream/70 underline underline-offset-4 hover:text-cream"
+              >
+                Process icons designed by Magnific from Flaticon
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>

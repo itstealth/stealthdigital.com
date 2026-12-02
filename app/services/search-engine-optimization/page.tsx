@@ -49,7 +49,7 @@ export default function SEOPage() {
           <Reveal variant="up">
             <div className="flex items-center gap-3 mb-8">
               <span className="h-px w-10 bg-accent" />
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+              <span className="font-mono section-label-size uppercase tracking-[0.25em] text-accent">
                 [SEO / Services]
               </span>
             </div>
@@ -74,7 +74,7 @@ export default function SEOPage() {
       <section className="py-16 md:py-24 border-t border-cream/10">
         <div className="container-x grid gap-12 md:grid-cols-12 md:gap-16">
           <Reveal variant="up" className="md:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+            <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
               [Overview]
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight tracking-tight text-cream">
@@ -99,7 +99,7 @@ export default function SEOPage() {
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-16 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                 [Services]
               </div>
               <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight tracking-tight text-cream">

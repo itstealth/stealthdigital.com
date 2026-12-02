@@ -5,6 +5,7 @@ import type React from "react"
 import { useState } from "react"
 import { ArrowUpRight, Calendar } from "lucide-react"
 import { SITE } from "@/data/site"
+import { Component as SilkBackground } from "@/components/ui/silk-background-animation";
 
 /**
  * LetsWorkTogether — full-screen closing CTA. Clicking the big
@@ -34,8 +35,11 @@ export function LetsWorkTogether() {
   }
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-6">
-      <div className="relative flex flex-col items-center gap-12">
+    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-ink-950 px-6">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-45">
+        <SilkBackground />
+      </div>
+      <div className="relative z-10 flex flex-col items-center gap-12">
         <div
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{

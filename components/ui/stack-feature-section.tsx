@@ -148,7 +148,7 @@ export default function FeatureSection() {
     <section className="relative max-w-6xl mx-auto my-20 md:my-28 flex flex-col md:flex-row md:items-center md:h-[30rem] overflow-hidden rounded-sm border border-cream/10 bg-ink-900/40">
       {/* Left side: heading + CTAs */}
       <div className="relative z-10 w-full md:w-1/2 px-6 py-12 md:py-0 md:pl-14">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+        <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
           [Our Stack]
         </div>
         <h1 className="font-display text-4xl sm:text-6xl font-bold mb-4 text-cream leading-[1.05] tracking-tight">

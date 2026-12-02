@@ -108,9 +108,32 @@
 }
 
 @layer components {
-  /* Section eyebrow label — used throughout the site */
+  .what-we-do-card {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(rgb(0 0 0), rgb(0 0 0)),
+      conic-gradient(
+        from 0deg,
+        rgba(255, 214, 10, 0.22),
+        rgba(255, 214, 10, 0.62) 25%,
+        rgba(255, 214, 10, 0.22) 50%,
+        rgba(255, 214, 10, 0.62) 75%,
+        rgba(255, 214, 10, 0.22)
+      );
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+  }
+
+
+  /* Shared size for compact headings and section labels. */
+  .eyebrow,
+  .section-label-size {
+    font-size: clamp(0.875rem, 0.82rem + 0.22vw, 1rem);
+    line-height: 1.45;
+  }
+
   .eyebrow {
-    @apply font-mono text-[11px] md:text-xs uppercase tracking-[0.2em] text-accent font-semibold;
+    @apply font-mono uppercase tracking-[0.2em] text-accent font-semibold;
   }
 
   .container-x {

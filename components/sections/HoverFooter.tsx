@@ -164,7 +164,7 @@ export function HoverFooter() {
         <Reveal variant="up">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-2">
                 [Ready when you are]
               </div>
               <h3 className="font-display text-2xl md:text-4xl font-bold text-cream tracking-tight">

@@ -91,7 +91,7 @@ export function ServiceDetail({
                 className="flex items-center gap-3 mb-8"
               >
                 <span className="h-px w-10 bg-accent" />
-                <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+                <span className="font-mono section-label-size uppercase tracking-[0.25em] text-accent">
                   [{service.shortTitle} / 01]
                 </span>
               </motion.div>
@@ -144,7 +144,7 @@ export function ServiceDetail({
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
               <div className="absolute bottom-8 left-8 right-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">
+                  <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-2">
                     Featured Service
                   </div>
                   <div className="font-display text-3xl md:text-5xl font-bold text-cream tracking-tight">
@@ -162,7 +162,7 @@ export function ServiceDetail({
       <section className="py-20 md:py-32 border-b border-cream/10">
         <div className="container-x grid gap-12 md:grid-cols-12 md:gap-16">
           <Reveal variant="up" className="md:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+            <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
               [Overview]
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight tracking-tight text-cream">
@@ -183,7 +183,7 @@ export function ServiceDetail({
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-16 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4 flex items-center gap-2">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4 flex items-center gap-2">
                 <AlertCircle size={14} strokeWidth={2} />
                 [02 / Pain Points]
               </div>
@@ -221,7 +221,7 @@ export function ServiceDetail({
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-16 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                 [03 / What's Included]
               </div>
               <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight tracking-tight text-cream">
@@ -273,7 +273,7 @@ export function ServiceDetail({
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-16 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                 [04 / Our Process]
               </div>
               <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight tracking-tight text-cream">
@@ -315,7 +315,7 @@ export function ServiceDetail({
       <section className="py-20 md:py-32 border-b border-cream/10 bg-ink-900">
         <div className="container-x">
           <Reveal variant="up">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+            <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
               [05 / Proof]
             </div>
           </Reveal>
@@ -342,7 +342,7 @@ export function ServiceDetail({
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-16 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4 flex items-center gap-2">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4 flex items-center gap-2">
                 <Wrench size={14} strokeWidth={2} />
                 [06 / Tools & Stack]
               </div>
@@ -380,7 +380,7 @@ export function ServiceDetail({
         <div className="container-x max-w-4xl">
           <Reveal variant="up">
             <div className="mb-12">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-4">
                 [07 / FAQs]
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-cream">

@@ -8,100 +8,122 @@ import TextBlockAnimation from "@/components/ui/text-block-animation";
 /**
  * Partners and Recognition
  *
- * Editorial masthead on a cream surface, with the dual marquee rolling
- * the partner-logo badges. Sits between the Testimonials section (light)
- * and the Process section (dark ink-950).
+ * Editorial masthead on a cream surface, with a dual marquee rolling the
+ * partner logos over a blueprint-style grid. Sits between the Testimonials
+ * section (light) and the Process section (dark ink-950).
+ *
+ * The logos are bare — no pill, badge, or oval behind them — so every asset
+ * must carry real alpha. Four of the originals (Meta, Shopify, TikTok,
+ * Google Partner) arrived as JPEG/WebP with a white background baked in;
+ * those were converted to alpha PNGs upstream and live in
+ * `public/images/partner-*.png`. Do not swap an original back in here: a
+ * baked white box would punch a visible rectangle through the grid.
+ *
+ * A CSS `mix-blend-multiply` is NOT a substitute. The track runs a
+ * `transform` animation, which makes it a stacking context, so a blend mode
+ * on a child would blend against an empty backdrop and do nothing.
  */
 
 interface Partner {
   src: string;
   alt: string;
+  /** Intrinsic pixel size of the asset, so next/image can reserve space. */
+  width: number;
+  height: number;
   /**
-   * "tight" enlarges the image within the pill so logos that carry
-   * extra whitespace around the mark (Snapchat, Meta, Shopify) actually
-   * fill the box. "normal" leaves breathing room around smaller marks.
+   * Snapchat ships as a full app tile (yellow ground, white ghost) rather
+   * than a bare mark, so it is rendered as a rounded icon instead of being
+   * white-stripped like the others.
    */
-  imgFit?: "normal" | "tight";
-  /**
-   * Object-fit mode. "cover" crops the image to fill the inner area
-   * (used for Snapchat, which is a 16:9 canvas with a centered ghost).
-   * Defaults to "contain".
-   */
-  objectFit?: "contain" | "cover";
-  /**
-   * Blend mode used to remove a colored/white background from a badge
-   * so the logo blends into the cream pill.
-   *   "multiply" — works well for pure-white backgrounds (Shopify).
-   *   "darken"   — more aggressive; keeps only darker pixels (Google
-   *                Partner, which has a slightly tinted background).
-   * Set to `false` (default) to disable.
-   */
-  blend?: false | "multiply" | "darken";
+  tile?: boolean;
 }
 
 const PARTNERS: Partner[] = [
-  { src: "/images/Google_Analytics.png", alt: "Google Analytics" },
-  { src: "/images/meta%20partner.jpg", alt: "Meta Partner", imgFit: "tight" },
   {
-    src: "/images/SP.jpg",
-    alt: "Shopify Partners",
-    imgFit: "tight",
+    src: "/images/partner-google-analytics.png",
+    alt: "Google Analytics",
+    width: 720,
+    height: 524,
   },
   {
-    src: "/images/gP.png",
+    src: "/images/partner-meta.png",
+    alt: "Meta Business Partner",
+    width: 710,
+    height: 89,
+  },
+  {
+    src: "/images/partner-shopify.png",
+    alt: "Shopify Partner",
+    width: 532,
+    height: 96,
+  },
+  {
+    src: "/images/partner-google.png",
     alt: "Google Partner",
+    width: 272,
+    height: 193,
   },
-  { src: "/images/tiktok.webp", alt: "TikTok" },
-  { src: "/images/snapchat.png", alt: "Snapchat", imgFit: "tight", objectFit: "cover" },
+  {
+    src: "/images/partner-tiktok.png",
+    alt: "TikTok Marketing Partner",
+    width: 711,
+    height: 181,
+  },
+  {
+    src: "/images/partner-snapchat.png",
+    alt: "Snapchat",
+    width: 512,
+    height: 512,
+    tile: true,
+  },
 ];
 
-function PartnerBadge({
-  src,
-  alt,
-  imgFit = "normal",
-  objectFit = "contain",
-  blend = false,
-}: {
-  src: string;
-  alt: string;
-  imgFit?: "normal" | "tight";
-  objectFit?: "contain" | "cover";
-  blend?: false | "multiply" | "darken";
-}) {
-  // All pills share one uniform outer size (width and height). The
-  // inner image area is sized per-partner so logos with whitespace can
-  // fill the box more aggressively when needed.
-  const innerArea =
-    imgFit === "tight" ? "h-full px-3 py-3" : "h-2/3 px-2 py-1";
-  const fitClass = objectFit === "cover" ? "object-cover" : "object-contain";
-  const blendClass =
-    blend === "multiply"
-      ? " mix-blend-multiply"
-      : blend === "darken"
-        ? " mix-blend-darken"
-        : "";
+/**
+ * Sizing note: the assets span a 1.4:1 to 8:1 aspect range (square-ish marks
+ * through long wordmarks), so height alone cannot govern the row — an 8:1
+ * wordmark pinned to the same height as a square icon would run ~450px wide.
+ * Both a max-height and a max-width are applied and `object-contain` picks
+ * whichever binds first. Wordmarks therefore sit shorter than the marks,
+ * which is how a real logo wall reads.
+ */
+function PartnerLogo({ src, alt, width, height, tile }: Partner) {
+  const box = tile
+    ? "max-h-11 md:max-h-16 max-w-[72px] md:max-w-[104px] rounded-[22%] shadow-[0_2px_10px_rgba(0,0,0,0.10)]"
+    : "max-h-9 md:max-h-14 max-w-[180px] md:max-w-[260px]";
 
   return (
-    <div className="flex shrink-0 items-center justify-center w-44 md:w-56 h-24 md:h-32 border border-ink-950/10 rounded-full bg-cream mx-2 shadow-[0_1px_0_0_rgba(0,0,0,0.04)]">
-      <div className={`flex items-center justify-center w-full ${innerArea}`}>
-        <Image
-          src={src}
-          alt={alt}
-          width={320}
-          height={144}
-          sizes="320px"
-          className={`max-h-full max-w-full ${fitClass}${blendClass}`}
-        />
-      </div>
+    <div className="flex shrink-0 items-center justify-center px-6 md:px-10">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(max-width: 768px) 180px, 260px"
+        className={`h-auto w-auto object-contain ${box}`}
+      />
     </div>
   );
 }
 
 export function Awards() {
   return (
-    <section className="relative py-20 md:py-28 border-t border-ink-950/10 bg-cream overflow-hidden">
-      {/* Subtle paper grain so the white sections feel like the same paper. */}
-      <div className="pointer-events-none absolute inset-0 -z-0">
+    <section className="relative py-20 md:py-28 border-t border-ink-950/10 bg-paper overflow-hidden">
+      {/* ── Backdrop: blueprint grid + paper grain ──────────────────────
+          Two crossed 1px linear-gradients on a uniform 24px pitch. Every
+          line is the same weight and colour on purpose — an earlier pass
+          accented every 4th line and that read as an inconsistent grid,
+          which is what this section is explicitly not going for.
+          The radial mask fades the grid toward the section edges so it
+          dissolves instead of stopping dead at the boundary. */}
+      <div className="pointer-events-none absolute inset-0">
+        <div
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_45%,black_55%,transparent_100%)]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(0,0,0,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.10) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
         <div className="absolute inset-0 bg-grain opacity-[0.05] mix-blend-multiply" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[40vh] w-[60vw] rounded-full bg-ink-950/[0.03] blur-[120px]" />
       </div>
@@ -112,7 +134,7 @@ export function Awards() {
           <header className="container-x flex flex-col items-center text-center gap-6 mb-12 md:mb-16">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-ink-950" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-950/50">
+              <span className="font-mono section-label-size uppercase tracking-[0.2em] text-ink-950/50">
                 Our Network
               </span>
               <span className="h-px w-8 bg-ink-950" />
@@ -124,7 +146,7 @@ export function Awards() {
               </h2>
             </TextBlockAnimation>
 
-            <p className="font-serif italic text-lg md:text-xl text-ink-950/60 max-w-2xl text-pretty">
+            <p className="font-sans italic text-lg md:text-xl text-ink-950/60 max-w-2xl text-pretty">
               Officially certified by the platforms we build, advertise, and
               scale on — recognised partners across analytics, commerce, and
               social.
@@ -132,48 +154,29 @@ export function Awards() {
           </header>
         </Reveal>
 
-        {/* ── Marquee row 1 (forward) ─────────────────────────────────── */}
-        <Marquee speed={50} className="mb-4">
-          {PARTNERS.map((p, i) => (
-            <PartnerBadge
-              key={`fwd-${i}`}
-              src={p.src}
-              alt={p.alt}
-              imgFit={p.imgFit}
-              objectFit={p.objectFit}
-              blend={p.blend}
-            />
+        {/* ── Marquee rows ──────────────────────────────────────────────
+            Each Marquee owns its own `group` + its own track, so hovering a
+            row pauses that row alone. Keep it that way: wrapping both rows in
+            a shared `group` would pause them together. */}
+        <Marquee speed={18} className="mb-6 md:mb-10">
+          {PARTNERS.map((p) => (
+            <PartnerLogo key={`fwd-${p.src}`} {...p} />
           ))}
         </Marquee>
 
-        {/* ── Marquee row 2 (reverse) ─────────────────────────────────── */}
-        <Marquee speed={60} reverse>
-          {[...PARTNERS].reverse().map((p, i) => (
-            <PartnerBadge
-              key={`rev-${i}`}
-              src={p.src}
-              alt={p.alt}
-              imgFit={p.imgFit}
-              objectFit={p.objectFit}
-              blend={p.blend}
-            />
+        <Marquee speed={22} reverse>
+          {[...PARTNERS].reverse().map((p) => (
+            <PartnerLogo key={`rev-${p.src}`} {...p} />
           ))}
         </Marquee>
 
         {/* ── Footnote row ───────────────────────────────────────────── */}
         <Reveal variant="up" delay={0.2}>
-          <div className="container-x mt-12 md:mt-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <p className="font-serif italic text-base md:text-lg text-ink-950/50 max-w-xl text-pretty">
+          <div className="container-x mt-12 text-center md:mt-16">
+            <p className="mx-auto max-w-2xl text-pretty font-sans text-base italic text-ink-950/60 md:text-lg">
               Active partnerships with the platforms that power our paid media,
               e-commerce, and analytics work.
             </p>
-
-            <div className="flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-950/40">
-              <span className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                {PARTNERS.length} Active Partnerships
-              </span>
-            </div>
           </div>
         </Reveal>
       </div>

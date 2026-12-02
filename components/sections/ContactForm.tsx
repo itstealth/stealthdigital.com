@@ -146,7 +146,7 @@ export function ContactForm() {
           <input
             {...register("phone")}
             type="tel"
-            placeholder="+91 8700781135"
+            placeholder="+91 8700181135"
             className="form-input"
           />
         </Field>

@@ -223,7 +223,7 @@ export default function VideoProductionPage() {
                     <Reveal variant="up" delay={0}>
                         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24 max-w-5xl">
                             <div>
-                                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                                     [Why Stealth / Video]
                                 </div>
                                 <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.0] tracking-tight text-cream">
@@ -268,7 +268,7 @@ export default function VideoProductionPage() {
                     <Reveal variant="up" delay={0}>
                         <div className="flex items-center justify-center gap-3 mb-6">
                             <span className="h-px w-8 bg-accent" />
-                            <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+                            <span className="font-mono section-label-size uppercase tracking-[0.3em] text-accent">
                                 [Start a project]
                             </span>
                             <span className="h-px w-8 bg-accent" />

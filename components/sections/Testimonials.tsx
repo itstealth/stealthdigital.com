@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Quote, ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import TextBlockAnimation from "@/components/ui/text-block-animation";
 import { TESTIMONIALS } from "@/data/testimonials";
@@ -19,7 +20,7 @@ const SplashCursor = dynamic(() => import("@/components/SplashCursor.jsx"), {
   loading: () => null,
 });
 
-export function Testimonials() {
+export function Testimonials({ backgroundClass = "bg-cream" }: { backgroundClass?: string }) {
   const [active, setActive] = useState(0);
 
   // Auto-rotate
@@ -51,7 +52,7 @@ export function Testimonials() {
     return (
       <>
         {before}
-        <em className="font-serif italic text-accent">{match}</em>
+        <em className="font-sans italic text-accent">{match}</em>
         {after}
       </>
     );
@@ -66,27 +67,10 @@ export function Testimonials() {
   // limited to devices that can absorb it (see the hook for the criteria).
   const heavyEffectsAllowed = useHeavyEffectsAllowed();
 
-  // The testimonial clip only plays while the section is on screen. It also
-  // carries preload="none" + a poster, so nothing is fetched until the user
-  // actually scrolls here — the video is otherwise the single heaviest thing
-  // on the homepage.
-  const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (inView) {
-      // play() rejects if the tab is backgrounded or the user has data saver
-      // on; that's fine, the poster stays up.
-      void video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [inView]);
-
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 border-t border-ink-950/10 bg-cream overflow-hidden"
+      className={`relative py-20 md:py-28 border-t border-ink-950/10 overflow-hidden ${backgroundClass}`}
     >
       {/* SplashCursor — full-viewport WebGL fluid cursor. Only mounted
           while the section is in view; pointer-events:none so it never
@@ -122,7 +106,7 @@ export function Testimonials() {
           <div className="flex flex-col gap-6 mb-12 md:mb-16">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-ink-950" />
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-950/50">
+              <span className="font-mono section-label-size uppercase tracking-[0.2em] text-ink-950/50">
                 Client Voices
               </span>
             </div>
@@ -150,13 +134,13 @@ export function Testimonials() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-normal leading-[1.25] tracking-[-0.01em] text-ink-950 text-balance"
+                className="font-sans text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-normal leading-[1.25] tracking-[-0.01em] text-ink-950 text-balance"
               >
-                <span className="font-baskerville text-accent mr-1 align-[-0.15em] text-[0.9em]">
+                <span className="font-sans text-accent mr-1 align-[-0.15em] text-[0.9em]">
                   &ldquo;
                 </span>
                 {renderQuote(t.quote)}
-                <span className="font-baskerville text-accent ml-1 align-[-0.25em] text-[0.9em]">
+                <span className="font-sans text-accent ml-1 align-[-0.25em] text-[0.9em]">
                   &rdquo;
                 </span>
               </motion.blockquote>
@@ -172,7 +156,7 @@ export function Testimonials() {
                 className="mt-12 flex flex-wrap items-center gap-4 border-t border-ink-950/10 pt-8"
               >
                 <div>
-                  <div className="font-baskerville text-2xl font-bold italic text-ink-950 mb-1">
+                  <div className="font-sans text-2xl font-bold italic text-ink-950 mb-1">
                     {t.name}
                   </div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-950/50">
@@ -183,12 +167,8 @@ export function Testimonials() {
             </AnimatePresence>
           </div>
 
-          {/* Right column — Video + Controls */}
+          {/* Right column - distinct Unsplash portrait for each testimonial */}
           <div className="md:col-span-4 flex flex-col justify-between gap-8 mt-8 md:mt-0">
-            {/* Video — same source for every testimonial. Re-keyed on
-                `active` so it unmounts/remounts and restarts from the
-                beginning on each slide: the video plays 5 times, once
-                per testimonial. */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
@@ -198,15 +178,12 @@ export function Testimonials() {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-ink-950 shadow-2xl shadow-black/30"
               >
-                <video
-                  ref={videoRef}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  src="/videos/testimonial.mp4"
-                  poster="/videos/testimonial-poster.jpg"
-                  preload="none"
-                  muted
-                  loop
-                  playsInline
+                <Image
+                  src={t.image}
+                  alt={`Portrait of ${t.name}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
                 />
               </motion.div>
             </AnimatePresence>

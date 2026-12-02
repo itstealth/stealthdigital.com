@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import {
-  Bricolage_Grotesque,
-  Crimson_Text,
-  JetBrains_Mono,
-  Inter_Tight,
-  Geist,
-  Libre_Baskerville,
-} from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -16,40 +9,8 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { cn } from "@/lib/utils";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Serif font for editorial / testimonial copy. Exposed via the --font-serif
-// CSS variable so any element can opt in with `font-serif`.
-const crimson = Crimson_Text({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-// Display serif for hero / quote treatments. Exposed via --font-baskerville.
-const baskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  variable: "--font-baskerville",
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stealthdigital.in"),
@@ -97,11 +58,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        display.variable,
         mono.variable,
         geist.variable,
-        crimson.variable,
-        baskerville.variable,
         "font-sans"
       )}
     >

@@ -5,8 +5,8 @@ export const SITE = {
   description:
     "A Delhi NCR-based digital marketing agency specialising in SEO, SEM, Social Media, and Web Design. We help ambitious brands grow with bold creative, full-funnel strategy, and specialist-led execution.",
   email: "rishabh@stealthdigital.in",
-  phone: "+91 8700781135",
-  phoneHR: "+91 8700781135",
+  phone: "+91 8700181135",
+  phoneHR: "+91 8700181135",
   address: {
     line1: "87/88 Block - C, Ramesh Nagar",
     line2: "Delhi, India 110015",

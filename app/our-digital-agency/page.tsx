@@ -321,7 +321,7 @@ export default function OurAgencyPage() {
         <div className="container-x">
           <Reveal variant="up" delay={0}>
             <div className="mb-12 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                 [By the Numbers]
               </div>
               <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream leading-[1.1]">
@@ -393,7 +393,7 @@ export default function OurAgencyPage() {
         <div className="container-x">
           <Reveal variant="up">
             <div className="mb-12 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+              <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                 [What Makes Us Different]
               </div>
               <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream leading-[1.05]">
@@ -414,7 +414,7 @@ export default function OurAgencyPage() {
           <Reveal variant="up">
             <div className="grid gap-8 lg:gap-16 lg:grid-cols-12 mb-16">
               <div className="lg:col-span-5">
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [How We Think]
                 </div>
                 <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream leading-[1.05]">
@@ -441,7 +441,7 @@ export default function OurAgencyPage() {
           <Reveal variant="up">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [ESG · Our Commitments]
                 </div>
                 <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream leading-[1.05] max-w-2xl">
@@ -540,7 +540,7 @@ export default function OurAgencyPage() {
           <Reveal variant="up">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-3">
+                <div className="font-mono section-label-size uppercase tracking-[0.2em] text-accent mb-3">
                   [Where We Work]
                 </div>
                 <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-cream">
