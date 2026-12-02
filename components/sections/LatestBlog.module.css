@@ -1,0 +1,75 @@
+.viewport {
+  --gap: clamp(1rem, 1.8vw, 2rem);
+  --gutter: max(1.25rem, calc((100% - 84rem) / 2));
+  overflow-x: auto;
+  padding: 4px var(--gutter) 12px;
+  scroll-padding-inline: var(--gutter);
+}
+
+.track,
+.group {
+  display: flex;
+  width: max-content;
+}
+
+.group {
+  flex: none;
+  gap: var(--gap);
+}
+
+.group[aria-hidden="true"],
+.motionControl {
+  display: none;
+}
+
+.card {
+  width: clamp(15rem, 78vw, 24rem);
+}
+
+@media (min-width: 768px) {
+  .viewport {
+    --gutter: max(2rem, calc((100% - 84rem) / 2));
+  }
+
+  .card {
+    width: clamp(14rem, 28vw, 26.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .viewport {
+    --gutter: max(3rem, calc((100% - 84rem) / 2));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .motionControl {
+    display: inline-flex;
+  }
+
+  .viewport[data-loop="true"]:not(:has(:focus-visible)) {
+    overflow-x: clip;
+  }
+
+  .viewport[data-loop="true"]:not(:has(:focus-visible)) .group {
+    padding-right: var(--gap);
+  }
+
+  .viewport[data-loop="true"]:not(:has(:focus-visible)) .group[aria-hidden="true"] {
+    display: flex;
+  }
+
+  .viewport[data-loop="true"]:not(:has(:focus-visible)) .track {
+    animation: scroll-posts 96s linear infinite;
+  }
+
+  .viewport[data-loop="true"]:not(:has(:focus-visible)):hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll-posts {
+  to {
+    transform: translateX(-50%);
+  }
+}

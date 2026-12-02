@@ -303,6 +303,13 @@ export function SiteFooter() {
               >
                 Process icons designed by Magnific from Flaticon
               </a>
+              <p className="mt-1 text-xs text-cream/70">
+                About icons from Flaticon by{" "}
+                <a href="https://www.flaticon.com/free-icon/ear_6598360" className="underline underline-offset-4 hover:text-cream">Magnific (listening)</a>,{" "}
+                <a href="https://www.flaticon.com/free-icon/analytics_548169" className="underline underline-offset-4 hover:text-cream">Magnific (analytics)</a>,{" "}
+                <a href="https://www.flaticon.com/free-icon/teamwork_5866115" className="underline underline-offset-4 hover:text-cream">Eucalyp</a>, and{" "}
+                <a href="https://www.flaticon.com/free-icon/sprout_5776256" className="underline underline-offset-4 hover:text-cream">Flat Icons</a>.
+              </p>
             </div>
           </Reveal>
         </div>

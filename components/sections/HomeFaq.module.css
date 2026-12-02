@@ -1,0 +1,30 @@
+.questionMark {
+  display: block;
+  width: fit-content;
+  margin-bottom: 1.5rem;
+  color: #997700;
+  background: linear-gradient(150deg, #634700 5%, #d9a300 32%, #ffd60a 50%, #997700 75%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(6rem, 11vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .item {
+      interpolate-size: allow-keywords;
+    }
+
+    .item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 300ms ease, content-visibility 300ms allow-discrete;
+    }
+
+    .item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

@@ -9,7 +9,13 @@ import { ShowreelScroll } from "@/components/sections/ShowreelScroll";
 import { LetsWorkTogether } from "@/components/ui/lets-work-section";
 import { LeadCapturePopup } from "@/components/ui/LeadCapturePopup";
 
-export default function HomePage() {
+import { HomeFaq } from "@/components/sections/HomeFaq";
+import { LatestBlog } from "@/components/sections/LatestBlog";
+import { getLatestPosts } from "@/lib/blog";
+
+export default async function HomePage() {
+  const posts = await getLatestPosts(8).catch(() => []);
+
   return (
     <>
       <Hero />
@@ -20,6 +26,8 @@ export default function HomePage() {
       <About />
       <Testimonials backgroundClass="bg-paper" />
       <ShowreelScroll />
+      <LatestBlog posts={posts} />
+      <HomeFaq />
       <LetsWorkTogether />
       <LeadCapturePopup />
     </>

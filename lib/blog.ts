@@ -158,8 +158,8 @@ function mapPost(post: WPPost): BlogPostMeta {
 
 // --- Fetch helpers -------------------------------------------------------
 
-async function fetchAllPosts(): Promise<WPPost[]> {
-  const url = `${BASE_URL}/posts?per_page=100&_embed=1&orderby=date&order=desc`;
+async function fetchAllPosts(limit = 100): Promise<WPPost[]> {
+  const url = `${BASE_URL}/posts?per_page=${limit}&_embed=1&orderby=date&order=desc`;
   const res = await fetch(url, { next: { revalidate: 3600 } });
   if (!res.ok) {
     throw new Error(`WP API ${res.status} on ${url}`);
@@ -180,6 +180,11 @@ async function fetchPostBySlug(slug: string): Promise<WPPost | null> {
 
 export async function getAllPosts(): Promise<BlogPostMeta[]> {
   const posts = await fetchAllPosts();
+  return posts.map(mapPost);
+}
+
+export async function getLatestPosts(limit: number): Promise<BlogPostMeta[]> {
+  const posts = await fetchAllPosts(limit);
   return posts.map(mapPost);
 }
 
